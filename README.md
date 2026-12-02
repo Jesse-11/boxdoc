@@ -20,8 +20,6 @@ A terminal tool for Docker and Podman with two jobs:
 
 - **Black box:** a small recorder (`boxdoc record`) watches for container deaths. For each one it saves the exit reason, the last minute of samples and the final log lines, so you can see what happened while nobody was watching.
 
-
-
 boxdoc is **read-only**: it never starts, stops or changes containers.
 
 ## Install
