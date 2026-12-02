@@ -8,7 +8,7 @@ boxdoc is a terminal tool for Docker and Podman with two jobs:
 
 - **Black box:** a small recorder (`boxdoc record`) watches for container deaths. For each one it saves the exit reason, the last minute of samples and the final log lines, so you can see what happened while nobody was watching.
 
-![boxdoc: ranking containers by health and explaining a CPU-throttled container](docs/demo.gif)
+![boxdoc: containers ranked by health, a CPU-throttled container explained, and a recorded OOM crash](https://raw.githubusercontent.com/Jesse-11/boxdoc/main/docs/demo.gif)
  
 boxdoc is **read-only**: it never starts, stops or changes containers.
 
