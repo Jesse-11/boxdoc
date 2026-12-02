@@ -1,6 +1,6 @@
 <div align="center">
 
-# boxdoc
+# 📦 boxdoc
 
 **Why is my container slow, and why did it die?**
 
