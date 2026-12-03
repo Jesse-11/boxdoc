@@ -24,7 +24,7 @@ ratatui = "0.30"
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "sync", "signal"] }
 
 [dev-dependencies]
-insta = "1.49"
+insta = { version = "1.49", features = ["filters"] }
 tempfile.workspace = true
 
 [lints]

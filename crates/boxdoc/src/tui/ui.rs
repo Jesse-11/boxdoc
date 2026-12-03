@@ -300,6 +300,16 @@ mod tests {
         terminal
     }
 
+    /// The header shows CARGO_PKG_VERSION; redact it so a release bump does not fail every snapshot.
+    /// A macro, not a helper fn, so each snapshot keeps the name of the test that asserts it.
+    macro_rules! assert_versionless_snapshot {
+        ($terminal:expr) => {
+            insta::with_settings!({filters => vec![(r"boxdoc \d+\.\d+\.\d+([-+][0-9A-Za-z.\-]+)?", "boxdoc [version]")]}, {
+                insta::assert_snapshot!($terminal.backend());
+            })
+        };
+    }
+
     #[test]
     fn short_bytes_fit_the_column() {
         assert_eq!(short_bytes(512), "512B");
@@ -310,14 +320,14 @@ mod tests {
     #[test]
     fn doctor_tab() {
         let mut app = sample_app();
-        insta::assert_snapshot!(draw(&mut app, 110, 24).backend());
+        assert_versionless_snapshot!(draw(&mut app, 110, 24));
     }
 
     /// The minimum size we promise to support.
     #[test]
     fn doctor_tab_at_80x24() {
         let mut app = sample_app();
-        insta::assert_snapshot!(draw(&mut app, 80, 24).backend());
+        assert_versionless_snapshot!(draw(&mut app, 80, 24));
     }
 
     #[test]
@@ -344,7 +354,7 @@ mod tests {
             findings: vec![],
             logs: vec!["loading batch 41".into(), "loading batch 42".into()],
         });
-        insta::assert_snapshot!(draw(&mut app, 110, 24).backend());
+        assert_versionless_snapshot!(draw(&mut app, 110, 24));
     }
 
     #[test]
@@ -352,13 +362,13 @@ mod tests {
         let mut app = sample_app();
         app.recorder_seen = false;
         app.apply(Action::SwitchTab);
-        insta::assert_snapshot!(draw(&mut app, 80, 24).backend());
+        assert_versionless_snapshot!(draw(&mut app, 80, 24));
     }
 
     #[test]
     fn help_overlay() {
         let mut app = sample_app();
         app.apply(Action::ToggleHelp);
-        insta::assert_snapshot!(draw(&mut app, 80, 24).backend());
+        assert_versionless_snapshot!(draw(&mut app, 80, 24));
     }
 }
