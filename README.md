@@ -109,6 +109,27 @@ Crash history only exists if the recorder was running when the container died. U
 
 Data lives in your platform's data directory (`~/.local/share/boxdoc` on Linux). Run `boxdoc paths` to see where.
 
+The system-wide unit runs `/usr/local/bin/boxdoc`, because its hardening hides home directories. The installers and `cargo install` put boxdoc in `~/.cargo/bin`, so copy it first:
+
+```sh
+sudo install -m 0755 "$(command -v boxdoc)" /usr/local/bin/boxdoc
+sudo cp contrib/systemd/boxdoc-record.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now boxdoc-record
+```
+
+Re-run the `install` line after each upgrade, then `sudo systemctl restart boxdoc-record`. The system-wide recorder stores crashes in `/var/lib/boxdoc`, so read them with `sudo BOXDOC_DATA_DIR=/var/lib/boxdoc boxdoc crashes`.
+
+The per-user unit runs `~/.cargo/bin/boxdoc` and needs no copy step:
+
+```sh
+mkdir -p ~/.config/systemd/user
+cp contrib/systemd/boxdoc-record-user.service ~/.config/systemd/user/boxdoc-record.service
+systemctl --user daemon-reload && systemctl --user enable --now boxdoc-record
+loginctl enable-linger "$USER"   # keep recording after you log out
+```
+
+Without `BOXDOC_DATA_DIR`, data lives in your platform's data directory (`~/.local/share/boxdoc` on Linux). Run `boxdoc paths` to see where.
+
 ## What it can see
 
 | Where boxdoc runs | Mode | What you get |

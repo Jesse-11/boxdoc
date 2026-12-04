@@ -1,15 +1,18 @@
 # System-wide crash recorder for Docker (or rootful Podman with --podman).
 # Install:
+#   sudo install -m 0755 "$(command -v boxdoc)" /usr/local/bin/boxdoc
 #   sudo cp boxdoc-record.service /etc/systemd/system/
 #   sudo systemctl daemon-reload && sudo systemctl enable --now boxdoc-record
 # Then read history as root, or with: sudo BOXDOC_DATA_DIR=/var/lib/boxdoc boxdoc
 [Unit]
 Description=boxdoc crash recorder (container black box)
-Documentation=https://github.com/YOUR-USERNAME/boxdoc
+Documentation=https://github.com/Jesse-11/boxdoc
 After=docker.service
 Wants=docker.service
 
 [Service]
+# The binary must live outside /home: ProtectHome=yes hides home directories,
+# so ~/.cargo/bin/boxdoc (where the installers put it) is not visible here.
 ExecStart=/usr/local/bin/boxdoc record
 Environment=BOXDOC_DATA_DIR=/var/lib/boxdoc
 StateDirectory=boxdoc

@@ -7,7 +7,7 @@
 //!
 //! The schema version lives in SQLite's `user_version` pragma.
 
-use crate::SCHEMA_VERSION;
+use crate::DB_SCHEMA_VERSION;
 use crate::exit::{ExitFacts, ExitReason};
 use crate::rules::Finding;
 use crate::sample::{Limits, Sample};
@@ -24,7 +24,7 @@ pub enum StoreError {
     #[error("corrupt record: {0}")]
     Json(#[from] serde_json::Error),
     #[error(
-        "database schema v{found} is newer than this boxdoc supports (v{SCHEMA_VERSION}); upgrade boxdoc"
+        "database schema v{found} is newer than this boxdoc supports (v{DB_SCHEMA_VERSION}); upgrade boxdoc"
     )]
     TooNew { found: u32 },
 }
@@ -87,7 +87,7 @@ impl Store {
 
     fn init(conn: Connection) -> Result<Self, StoreError> {
         let version: u32 = conn.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        if version > SCHEMA_VERSION {
+        if version > DB_SCHEMA_VERSION {
             return Err(StoreError::TooNew { found: version });
         }
         if version == 0 {
@@ -108,7 +108,7 @@ impl Store {
                 );
                 CREATE INDEX crashes_by_name ON crashes (name, unix_ts_ms);",
             )?;
-            conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+            conn.pragma_update(None, "user_version", DB_SCHEMA_VERSION)?;
         }
         // Future migrations: `if version < 2 { ALTER TABLE ... }`, then bump user_version.
         Ok(Self { conn })
@@ -300,5 +300,15 @@ mod tests {
             assert_eq!(mode, 0o600);
         }
         assert_eq!(Store::open(&path).unwrap().list(10).unwrap().len(), 1);
+    }
+    
+    #[test]
+    fn refuses_a_database_from_a_newer_boxdoc() {
+        let tmp_dir = tempfile::tempdir().unwrap();
+        let path = tmp_dir.path().join("boxdoc.db");
+        Store::open(&path).unwrap();
+        let newer = crate::DB_SCHEMA_VERSION + 1;
+        Connection::open(&path).unwrap().pragma_update(None, "user_version", newer).unwrap();
+        assert!(matches!(Store::open(&path), Err(StoreError::TooNew { found }) if found == newer));
     }
 }

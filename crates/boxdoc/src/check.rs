@@ -5,7 +5,7 @@
 //! 3 = could not reach the engine (set in main.rs).
 
 use crate::monitor::{Monitor, Report};
-use boxdoc_core::SCHEMA_VERSION;
+use boxdoc_core::{JSON_SCHEMA_VERSION};
 use boxdoc_core::rules::{Severity, bytes};
 use boxdoc_core::sample::Mode;
 use color_eyre::eyre::Result;
@@ -42,7 +42,7 @@ pub async fn run(
     let mut out = std::io::stdout().lock();
     if json {
         let doc = JsonOutput {
-            schema_version: SCHEMA_VERSION,
+            schema_version: JSON_SCHEMA_VERSION,
             boxdoc_version: env!("CARGO_PKG_VERSION"),
             host: &monitor.engine.host,
             mode: monitor.mode(),

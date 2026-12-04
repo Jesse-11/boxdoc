@@ -5,7 +5,7 @@
 #   loginctl enable-linger "$USER"   # keep recording after you log out
 [Unit]
 Description=boxdoc crash recorder (container black box)
-Documentation=https://github.com/YOUR-USERNAME/boxdoc
+Documentation=https://github.com/Jesse-11/boxdoc
 
 [Service]
 # Remove --podman for rootless Docker.
