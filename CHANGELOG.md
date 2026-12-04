@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/Jesse-11/boxdoc/compare/v0.1.3...v0.1.4) - 2026-12-04
+
+### Added
+
+- configure diagnosis thresholds ([#41](https://github.com/Jesse-11/boxdoc/pull/41))
+
+### Fixed
+
+- show crash times in the local time zone ([#42](https://github.com/Jesse-11/boxdoc/pull/42))
+- *(tui)* scale memory sparklines to container limits ([#40](https://github.com/Jesse-11/boxdoc/pull/40))
+- retain log tails for auto-remove containers ([#35](https://github.com/Jesse-11/boxdoc/pull/35))
+- *(tui)* Pin version in TUI snapshots and run tests in CI ([#37](https://github.com/Jesse-11/boxdoc/pull/37))
+
 ## [0.1.3](https://github.com/Jesse-11/boxdoc/compare/v0.1.2...v0.1.3) - 2026-12-02
 
 ### Other
