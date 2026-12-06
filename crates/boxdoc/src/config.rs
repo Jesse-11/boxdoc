@@ -35,7 +35,10 @@ fn parse(text: &str) -> Result<Thresholds> {
         unknown.get_or_insert_with(|| key.to_string());
     })?;
     if let Some(key) = unknown {
-        bail!("unknown config key `{key}`");
+        bail!(
+            "unknown config key `{key}` (boxdoc {} — check that this key exists in your version)",
+            env!("CARGO_PKG_VERSION")
+        );
     }
     let thresholds = config.thresholds;
     for (key, value, max) in [
@@ -131,5 +134,17 @@ mod tests {
             assert!(message.contains(path.to_str().unwrap()), "{message}");
             assert!(message.contains(key), "{message}");
         }
+    }
+
+    #[test]
+    fn unknown_key_error_names_the_running_version() {
+        let message = parse("[thresholds]\nfoo = 1").unwrap_err().to_string();
+        assert_eq!(
+            message,
+            format!(
+                "unknown config key `thresholds.foo` (boxdoc {} — check that this key exists in your version)",
+                env!("CARGO_PKG_VERSION")
+            ),
+        );
     }
 }
