@@ -51,10 +51,12 @@ Crash times use the system's local time zone, or UTC if the system zone cannot b
 | Key | Action |
 | --- | --- |
 | `↑` `↓` or `j` `k` | Move |
-| `g` / `G` | First / last |
-| `Tab`, `1`, `2` | Doctor / Crashes tab |
+| `Home` / `End` or `g` / `G` | First / last row |
+| `Tab`, `Shift-Tab` | Switch between Doctor and Crashes |
+| `1`, `2` | Open Doctor / Crashes directly |
 | `?` | Help |
-| `q`, `Esc`, `Ctrl-C` | Quit |
+| `Esc` | Close help if open; otherwise quit |
+| `q`, `Ctrl-C` | Quit |
 
 ### `boxdoc check` exit status
 
