@@ -6,9 +6,11 @@ use jiff::Timestamp;
 use jiff::tz::TimeZone;
 use std::fmt::Write;
 
-/// Format Unix milliseconds as `YYYY-MM-DD HH:MM:SS UTC` without a date library
-/// (days-to-civil algorithm by Howard Hinnant).
-/// https://howardhinnant.github.io/date_algorithms.html#civil_from_days
+/// Format Unix milliseconds as `YYYY-MM-DD HH:MM:SS UTC`.
+///
+/// Used in recorder logs and as the fallback when Jiff cannot represent a
+/// timestamp in [`local`]. This formatter uses Howard Hinnant's
+/// [days-to-civil algorithm](https://howardhinnant.github.io/date_algorithms.html#civil_from_days).
 pub fn utc(unix_ts_ms: u64) -> String {
     let secs = unix_ts_ms / 1000;
     let (days, remainder) = ((secs / 86_400) as i64, secs % 86_400);
@@ -29,7 +31,9 @@ pub fn utc(unix_ts_ms: u64) -> String {
     )
 }
 
-/// Format a wall-clock time in the given zone, optionally including its UTC offset.
+/// Format a wall-clock time with Jiff in the given zone, optionally including its UTC offset.
+///
+/// Timestamps outside Jiff's range are formatted in UTC by [`utc`].
 pub fn local(unix_ts_ms: u64, time_zone: &TimeZone, include_offset: bool) -> String {
     if let Ok(ms) = i64::try_from(unix_ts_ms)
         && let Ok(timestamp) = Timestamp::from_millisecond(ms)
