@@ -13,6 +13,7 @@ categories = ["command-line-utilities", "development-tools::debugging"]
 
 [dependencies]
 boxdoc-core.workspace = true
+jiff.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 bollard = "0.22"
@@ -21,7 +22,9 @@ color-eyre = "0.6"
 directories = "6"
 futures-util = "0.3"
 ratatui = "0.30"
+serde_ignored = "0.1"
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "sync", "signal"] }
+toml = "1"
 
 [dev-dependencies]
 boxdoc-core = { workspace = true, features = ["schema"] }

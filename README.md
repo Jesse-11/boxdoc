@@ -44,6 +44,8 @@ boxdoc report 12       # Markdown post-mortem of crash #12, ready to paste into 
 
 boxdoc connects the way the `docker` CLI does: `DOCKER_HOST`, then your current docker context, then the default socket. Add `--podman` to auto-detect a rootful or rootless Podman socket.
 
+Crash times use the system's local time zone, or UTC if the system zone cannot be determined. The plain text from `boxdoc crashes` and the Markdown from `boxdoc report` include the UTC offset. Recorder log lines use UTC.
+
 ### Keys
 
 | Key | Action |
@@ -64,6 +66,37 @@ boxdoc connects the way the `docker` CLI does: `DOCKER_HOST`, then your current 
 | 3 | boxdoc could not run (for example, no access to the engine) |
 
 The [JSON Schema](schema/check.schema.json) describes the `boxdoc check --json` report and its `schema_version`. Rule ids (`cpu-throttle`, `memory-near-limit`, `oom-kill-inside`, `restart-loop`, `memory-pressure`, `io-pressure`, `no-memory-limit`, `healthcheck-failing`) are stable.
+
+### Diagnosis thresholds
+
+BoxDoc reads an optional `config.toml` from its platform config directory
+(`~/.config/boxdoc/config.toml` on Linux by default). Run `boxdoc paths` to see
+the path. Set `BOXDOC_CONFIG` or pass `--config <path>` to select another file.
+The flag takes precedence over the environment variable.
+
+The TUI, `check` and `record` use the defaults below if the file is absent.
+Set just the thresholds you want to override:
+
+```toml
+[thresholds]
+throttle_warn = 0.05
+mem_warn = 0.85
+```
+
+| Key | Default | Unit |
+| --- | --- | --- |
+| `throttle_warn` | 0.10 | Fraction of CPU periods throttled |
+| `throttle_crit` | 0.25 | Fraction of CPU periods throttled |
+| `mem_warn` | 0.90 | Fraction of the container's memory limit |
+| `mem_crit` | 0.97 | Fraction of the container's memory limit |
+| `mem_pressure_warn` | 10.0 | Memory PSI `some avg10` percentage |
+| `io_pressure_warn` | 25.0 | I/O PSI `some avg10` percentage |
+| `restart_loop_deaths` | 3 | Number of deaths in 10 minutes |
+
+Use fractions from 0 to 1 and PSI percentages from 0 to 100. Set each warning
+threshold at or below its critical threshold, and set the death count to at
+least 1. An invalid config stops diagnosis with exit code 3. Threshold changes
+apply when BoxDoc starts. Existing crash reports keep their saved findings.
 
 ## Running the recorder as a service
 
@@ -98,8 +131,6 @@ The current mode is shown in the header.
 ## Known limitations
 
 - **When boxdoc runs inside a container:** it needs `--pid=host` and `/sys/fs/cgroup` mounted read-only to reach cgroup v2 mode. Otherwise it falls back to API-only mode.
-
-- **Timestamps** are shown in UTC.
 
 ## Contributing
 
