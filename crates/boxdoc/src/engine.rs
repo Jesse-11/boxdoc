@@ -17,6 +17,7 @@ const DEFAULT_HOST: &str = "npipe:////./pipe/docker_engine";
 
 /// Static-ish facts about a container, from list + inspect.
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
+#[cfg_attr(test, derive(schemars::JsonSchema))]
 pub struct Facts {
     pub id: String,
     pub name: String,

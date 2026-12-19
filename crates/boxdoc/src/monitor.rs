@@ -16,6 +16,7 @@ const KEEP_STALE_WINDOW_MS: u64 = 2 * 60 * 1000;
 
 /// What the UI and `check` show for one container.
 #[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(test, derive(schemars::JsonSchema))]
 pub struct Report {
     #[serde(flatten)]
     pub facts: Facts,

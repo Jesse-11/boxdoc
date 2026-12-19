@@ -27,6 +27,8 @@ tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "sy
 toml = "1"
 
 [dev-dependencies]
+boxdoc-core = { workspace = true, features = ["schema"] }
+schemars.workspace = true
 insta = "1.49"
 tempfile.workspace = true
 

@@ -65,7 +65,7 @@ Crash times use the system's local time zone, or UTC if the system zone cannot b
 | 2 | At least one critical finding |
 | 3 | boxdoc could not run (for example, no access to the engine) |
 
-The JSON output has a `schema_version`. Rule ids (`cpu-throttle`, `memory-near-limit`, `oom-kill-inside`, `restart-loop`, `memory-pressure`, `io-pressure`, `no-memory-limit`, `healthcheck-failing`) are stable.
+The [JSON Schema](schema/check.schema.json) describes the `boxdoc check --json` report and its `schema_version`. Rule ids (`cpu-throttle`, `memory-near-limit`, `oom-kill-inside`, `restart-loop`, `memory-pressure`, `io-pressure`, `no-memory-limit`, `healthcheck-failing`) are stable.
 
 ### Diagnosis thresholds
 
