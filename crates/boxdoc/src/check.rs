@@ -13,9 +13,10 @@ use serde::Serialize;
 use std::io::Write;
 use std::time::Duration;
 
-#[derive(Serialize, schemars::JsonSchema)]
+#[derive(Serialize)]
+#[cfg_attr(test, derive(schemars::JsonSchema))]
 struct JsonOutput<'a> {
-    #[schemars(extend("const" = SCHEMA_VERSION))]
+    #[cfg_attr(test, schemars(extend("const" = SCHEMA_VERSION)))]
     schema_version: u32,
     boxdoc_version: &'static str,
     /// Which engine was checked, e.g. `unix:///var/run/docker.sock`.
